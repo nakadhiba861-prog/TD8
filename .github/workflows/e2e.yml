@@ -1,0 +1,40 @@
+name: Tests end-to-end (TestCafe)
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  e2e:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Installer PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+
+      - name: Installer Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Installer TestCafe
+        run: npm ci
+
+      - name: Démarrer le serveur PHP en arrière-plan
+        run: |
+          php -S localhost:8000 -t public > server.log 2>&1 &
+          sleep 2
+          curl -sf http://localhost:8000/index.php > /dev/null
+
+      - name: Lancer les tests TestCafe (Chrome headless)
+        run: npx testcafe chrome:headless tests/ --screenshots path=screenshots,takeOnFails=true
+
+      - name: Captures d'écran en cas d'échec
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: screenshots
+          path: screenshots/

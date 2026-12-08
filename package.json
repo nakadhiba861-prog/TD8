@@ -1,0 +1,14 @@
+{
+  "name": "td8-testcafe",
+  "version": "1.0.0",
+  "description": "TP TestCafe : formulaire nom -> affichage en majuscules",
+  "private": true,
+  "scripts": {
+    "start": "php -S localhost:8000 -t public",
+    "test": "testcafe chromium:headless tests/",
+    "test:chrome": "testcafe chrome:headless tests/"
+  },
+  "devDependencies": {
+    "testcafe": "^3.7.0"
+  }
+}
